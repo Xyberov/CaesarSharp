@@ -44,9 +44,38 @@
 
 ---
 
+## ⌨️ Использование CLI
+
+Без аргументов `CaesarSharp.exe` запускает графический интерфейс, с аргументами работает как консольная утилита.
+
+```powershell
+# Зашифровать строку
+CaesarSharp.exe encrypt --lang Russian --key 3 --input "Привет, мир"
+
+# Расшифровать файл и сохранить результат
+CaesarSharp.exe decrypt --lang English --key 5 --file secret.txt --output plain.txt
+
+# Пакетная обработка нескольких файлов в папку
+CaesarSharp.exe encrypt --lang German --key 7 --files a.txt b.txt c.txt --output out\
+
+# Взломать текст без ключа (частотный анализ)
+CaesarSharp.exe crack --lang Russian --file secret.txt
+```
+
+| Опция | Описание |
+| :--- | :--- |
+| `--lang` | Язык текста (обязательно): `Belarusian`, `Czech`, `English`, `French`, `German`, `Greek`, `Italian`, `Kazakh`, `Polish`, `Portuguese`, `Russian`, `Spanish`, `Ukrainian` |
+| `--key` | Сдвиг (обязателен для `encrypt` / `decrypt`) |
+| `--input` | Входной текст |
+| `--file` | Путь к входному файлу |
+| `--files` | Несколько файлов для пакетной обработки (`encrypt` / `decrypt`) |
+| `--output` | Путь к выходному файлу или папке; без него результат выводится в консоль |
+
+---
+
 ## 🛠️ Стек технологий
 
-* **Язык разработки:** C# (.NET 8 / .NET 9)
+* **Язык разработки:** C# (.NET 8)
 * **Графическая подсистема:** WinUI 3 (Windows App SDK)
 * **Пакетная обработка:** System.IO (асинхронный поток данных)
 
